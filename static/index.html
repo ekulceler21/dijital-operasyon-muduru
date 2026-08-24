@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijital Operasyon Müdürü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=53">
+</head>
+<body>
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <path d="M10 16 L14 20 L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="4" fill="currentColor" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Operasyon</span>
+          <span class="brand-sub">Müdürü AI</span>
+        </div>
+        <button class="sidebar-toggle" id="btn-sidebar-collapse" title="Menüyü daralt / genişlet" aria-label="Menüyü daralt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+          <span>Genel Bakış</span>
+        </button>
+        <button class="nav-item" data-page="agents">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/><path d="M3.3 7l8.7 5 8.7-5"/></svg></span>
+          <span>Agentlar</span>
+        </button>
+        <button class="nav-item" data-page="test">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"/><path d="M6 3v16.5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+          <span>Test Senaryoları</span>
+        </button>
+        <button class="nav-item" data-page="cashier">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+          <span>Kasiyer</span>
+        </button>
+        <button class="nav-item" data-page="stock">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V7a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7v10a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 17v-1"/><path d="M3.3 7l8.7 5 8.7-5"/><path d="M12 12v10"/><path d="M16 5l2 1"/></svg></span>
+          <span>Stok Takip</span>
+        </button>
+        <button class="nav-item" data-page="bm">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2"/><path d="M15 2v2"/><path d="M9 20v2"/><path d="M15 20v2"/><path d="M2 9h2"/><path d="M2 15h2"/><path d="M20 9h2"/><path d="M20 15h2"/></svg></span>
+          <span>İşletme Raporu</span>
+        </button>
+        <button class="nav-item" data-page="finance">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>
+          <span>Finans</span>
+        </button>
+        <button class="nav-item" data-page="suppliers">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <span>Satıcı Araştır</span>
+        </button>
+        <button class="nav-item" data-page="shifts">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg></span>
+          <span>Vardiya Planı</span>
+        </button>
+        <button class="nav-item" data-page="findings">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/><path d="M9 9h1"/></svg></span>
+          <span>Bulgular</span>
+          <span class="nav-badge" id="findings-badge">0</span>
+        </button>
+        <button class="nav-item" data-page="mutfak">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-2 8H5L3 4z"/><path d="M5 12v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/><path d="M12 12v7"/><path d="M4 4L2 7"/><path d="M20 4l2 3"/></svg></span>
+          <span>Mutfak</span>
+          <span class="nav-badge" id="mutfak-badge">0</span>
+        </button>
+        <button class="nav-item" data-page="actions">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span>Aksiyonlar</span>
+          <span class="nav-badge alert" id="actions-badge">0</span>
+        </button>
+        <button class="nav-item" data-page="digests">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span>Sabah Özetleri</span>
+        </button>
+        <button class="nav-item" data-page="campaigns">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 10V8"/><path d="M15 16v-2"/><path d="M15 22v-2"/><path d="M5 4v10a2 2 0 0 0 2 2h14"/><path d="M5 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M11 12a4 4 0 0 1 4-4"/></svg></span>
+          <span>Kampanyalar</span>
+        </button>
+        <button class="nav-item" data-page="ads">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+          <span>Reklam Ekranı</span>
+        </button>
+        <button class="nav-item" data-page="data">
+          <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+          <span>Veri Yönetimi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status" id="system-status">
+          <span class="status-dot online"></span>
+          <span>Sistem Aktif</span>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-test-reset" id="btn-system-reset" title="Demo veri + bulgu/aksiyon/özet sıfırla">
+          ↺ Test Ortamını Sıfırla
+        </button>
+        <a class="btn btn-ghost btn-sm btn-test-reset" href="/landing" style="justify-content:flex-start">🌐 Landing Sayfası</a>
+        <div class="clock" id="clock">--:--</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-ghost btn-menu" id="btn-menu" aria-label="Menü">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="page-title">Genel Bakış</h1>
+            <p class="page-subtitle" id="page-subtitle">Restoran operasyonlarınızın anlık durumu</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btn-refresh" title="Yenile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+            </svg>
+          </button>
+          <button class="btn btn-primary" id="btn-run-all">
+            <span class="btn-icon">⚡</span>
+            Tüm Agentları Çalıştır
+          </button>
+        </div>
+      </header>
+
+      <!-- Overview Page -->
+      <section class="page active" id="page-overview">
+        <div class="panel onboarding-panel" id="onboarding-checklist">
+          <div class="panel-header">
+            <h2>🚀 Başlangıç Rehberi</h2>
+            <button class="btn btn-ghost btn-sm" id="btn-dismiss-onboarding">Gizle</button>
+          </div>
+          <div class="checklist" id="checklist-steps"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon amber">📊</div>
+            <div class="kpi-content">
+              <span class="kpi-value" id="kpi-findings">0/6</span>
+              <span class="kpi-label">Aktif Bulgu</span>
+            </div>
+            <div class="kpi-progress">
+              <div class="kpi-progress-bar" id="findings-progress" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon teal">✓</div>
+            <div class="kpi-content">
+              <span class="kpi-value" id="kpi-pending">0</span>
+              <span class="kpi-label">Bekleyen Aksiyon</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon violet">☀</div>
+            <div class="kpi-content">
+              <span class="kpi-value" id="kpi-digests">0</span>
+              <span class="kpi-label">Sabah Özeti</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon rose">💰</div>
+            <div class="kpi-content">
+              <span class="kpi-value" id="kpi-savings">%0</span>
+              <span class="kpi-label">Tasarruf Potansiyeli</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel weather-panel">
+          <div class="panel-header">
+            <h2>🌤 Hava Durumu &amp; Stok Önerileri</h2>
+            <div class="weather-header-actions">
+              <span class="panel-tag" id="weather-loc">Konum belirleniyor…</span>
+              <button class="btn btn-ghost btn-sm" id="btn-weather-refresh" title="Hava durumunu yenile">↻</button>
+            </div>
+          </div>
+          <div id="weather-widget">
+            <div class="empty-state">
+              <span class="empty-icon">⏳</span>
+              <p>Hava durumu yükleniyor…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel calendar-panel">
+          <div class="panel-header">
+            <h2>📅 Takvim — Tatiller, Notlar &amp; Rezervasyonlar</h2>
+            <div class="weather-header-actions">
+              <span class="panel-tag">Google Calendar</span>
+              <button class="btn btn-ghost btn-sm" id="btn-cal-refresh" title="Google'dan tatil takvimini yenile">↻</button>
+            </div>
+          </div>
+          <div id="calendar-widget">
+            <div class="empty-state">
+              <span class="empty-icon">⏳</span>
+              <p>Takvim yükleniyor…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel agents-overview">
+            <div class="panel-header">
+              <h2>Agent Durumu</h2>
+              <span class="panel-tag">Canlı</span>
+            </div>
+            <div class="agent-cards-mini" id="agent-cards-mini"></div>
+          </div>
+
+          <div class="panel digest-preview">
+            <div class="panel-header">
+              <h2>Son Sabah Özeti</h2>
+              <button class="btn btn-sm btn-ghost" id="btn-view-digests">Tümünü Gör</button>
+            </div>
+            <div class="digest-preview-content" id="digest-preview">
+              <div class="empty-state">
+                <span class="empty-icon">☀</span>
+                <p>Henüz sabah özeti oluşturulmadı</p>
+                <span class="empty-hint">4 agent bulgusu toplandığında otomatik oluşturulur</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel activity-panel">
+          <div class="panel-header">
+            <h2>Son Aktiviteler</h2>
+          </div>
+          <div class="activity-feed" id="activity-feed"></div>
+        </div>
+      </section>
+
+      <!-- Agents Page -->
+      <section class="page" id="page-agents">
+        <div class="agents-grid" id="agents-grid"></div>
+        <div class="panel workflow-panel">
+          <div class="panel-header">
+            <h2>Agent İş Akışı</h2>
+          </div>
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h3>Tarama</h3>
+                <p>Her agent kendi alanında verileri analiz eder</p>
+              </div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h3>Bulgu</h3>
+                <p>Kritik durumlar API'ye iletilir</p>
+              </div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h3>Özet</h3>
+                <p>6 bulgu toplandığında AI sabah özeti üretir</p>
+              </div>
+            </div>
+            <div class="workflow-arrow">→</div>
+            <div class="workflow-step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h3>Aksiyon</h3>
+                <p>Telegram ve panelden onay bekler</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Scenarios Page -->
+      <section class="page" id="page-test">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🧪 Hızlı Test Senaryoları</h2>
+            <span class="panel-tag">Tek Tık</span>
+          </div>
+          <p class="data-hint">Her senaryo ilgili veri bölümünü test verileriyle doldurur, mevcut bulguları temizler ve ilgili agent'ları çalıştırır. <strong>Tam Akış</strong> senaryosu 6 bulguyu bir arada üretip sabah özetini tetikler. Kendi verinizle denemek için <em>Veri Yönetimi</em> sayfasını kullanabilirsiniz.</p>
+          <div class="scenario-grid" id="scenarios-grid"></div>
+        </div>
+      </section>
+
+      <!-- Cashier Page -->
+      <section class="page" id="page-cashier">
+        <div class="cashier-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>🍽 Ürünler</h2>
+              <div class="cashier-header-actions">
+                <button class="btn btn-primary btn-sm" id="btn-new-product">＋ Yeni Ürün</button>
+                <span class="panel-tag" id="cashier-products-tag"></span>
+              </div>
+            </div>
+            <div class="cashier-cats" id="cashier-cats"></div>
+            <div class="cashier-menu" id="cashier-menu"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>🛒 Sepet</h2>
+              <span class="panel-tag" id="cashier-cart-tag"></span>
+            </div>
+            <div class="cashier-cart" id="cashier-cart"></div>
+            <div class="cashier-total">
+              <span>Toplam</span>
+              <strong id="cashier-total">₺0.00</strong>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-cashier-checkout">💳 Satışı Kaydet</button>
+            <div class="pos-feedback" id="cashier-feedback"></div>
+<button class="btn btn-ghost btn-lg" id="btn-cashier-sales-toggle">🧾 Bugünkü Satışları Göster</button>
+          </div>
+        </div>
+
+        <div class="panel" id="qr-panel">
+          <div class="panel-header">
+            <h2>📱 Menü QR</h2>
+            <span class="panel-tag">Müşteri menüyü buradan okutur</span>
+          </div>
+          <div class="qr-body">
+            <div class="qr-show" id="qr-show">
+              <img id="qr-image" alt="Menü QR" class="qr-img">
+              <button class="btn btn-primary btn-lg" id="btn-qr-fullscreen">⛶ Büyük Göster</button>
+            </div>
+            <div class="qr-empty" id="qr-empty">
+              <div class="qr-empty-icon">📱</div>
+              <p>Henüz menü QR kodu yüklenmedi.</p>
+            </div>
+            <input type="file" id="qr-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button class="btn btn-primary btn-lg" id="btn-qr-upload">⬆ QR Resmi Yükle</button>
+            <button class="btn btn-danger btn-lg" id="btn-qr-remove">🧹 QR'ı Kaldır</button>
+          </div>
+          <div class="pos-feedback" id="qr-feedback"></div>
+        </div>
+
+        <div class="panel" id="cashier-sales-panel" hidden>
+          <div class="panel-header">
+            <h2>🧾 Bugünkü Satışlar</h2>
+            <span class="panel-tag" id="cashier-sales-tag"></span>
+          </div>
+          <div class="cashier-sales" id="cashier-sales"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>⬇ Fire / Stok Düş</h2>
+            <span class="panel-tag">Satış dışı düşüm</span>
+          </div>
+          <div class="cashier-fire">
+            <label class="form-field">
+              <span>Malzeme</span>
+              <select id="stockops-deduct-sku"></select>
+            </label>
+            <label class="form-field">
+              <span>Düşülecek Miktar</span>
+              <input id="stockops-deduct-qty" type="number" value="0.5" min="0.1" step="0.1">
+            </label>
+            <label class="form-field">
+              <span>Tarih</span>
+              <input id="stockops-deduct-date" type="date">
+            </label>
+            <button class="btn btn-primary" id="btn-stockops-deduct">⬇ Stoktan Düş</button>
+          </div>
+          <div class="pos-feedback" id="stockops-deduct-feedback"></div>
+        </div>
+      </section>
+
+      <!-- Stock Tracking Page -->
+      <section class="page" id="page-stock">
+        <div class="kpi-grid stock-kpis" id="stock-kpis"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📦 Stok Tablosu</h2>
+            <span class="panel-tag" id="stock-table-tag"></span>
+          </div>
+          <div class="stock-toolbar">
+            <div class="stock-search-wrap">
+              <span class="stock-search-icon">🔍</span>
+              <input id="stock-search" class="stock-search" type="text" placeholder="Ürün / SKU / tedarikçi ara...">
+            </div>
+            <select id="stock-category-filter" class="stock-select">
+              <option value="">Tüm Kategoriler</option>
+            </select>
+            <label class="stock-check">
+              <input type="checkbox" id="stock-critical-only">
+              <span>Sadece kritik stok</span>
+            </label>
+            <label class="stock-check">
+              <input type="checkbox" id="stock-expiry-only">
+              <span>Sadece son kullanması yaklaşan</span>
+            </label>
+            <button class="btn btn-primary btn-sm" id="btn-stock-add">＋ Ürün Ekle</button>
+            <button class="btn btn-ghost btn-sm" id="btn-stock-reload" title="Yenile">↻</button>
+          </div>
+          <div class="stock-table-wrap">
+            <table class="stock-table" id="stock-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Ürün Adı</th>
+                  <th>Stok</th>
+                  <th>Birim</th>
+                  <th>Kritik</th>
+                  <th>Maliyet ₺</th>
+                  <th>Satış ₺</th>
+                  <th>Tedarikçi</th>
+                  <th>Son Kullanma</th>
+                  <th>Değer ₺</th>
+                  <th>Durum</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="stock-tbody"></tbody>
+            </table>
+          </div>
+          <p class="data-hint">Hücrelere tıklayıp düzenleyebilirsiniz. Değişiklikler <strong>otomatik kaydedilir</strong> (sayfa yenilense de korunur); dilerseniz satırdaki 💾 veya "Tümünü Kaydet" ile de kaydedebilirsiniz. Kritik eşiğin altındaki satırlar kırmızı vurgulanır; <strong>son kullanmasına 3 gün veya daha az kalan ürünler turuncu, süresi dolanlar koyu kırmızı</strong> vurgulanır ve kampanya motoru bunları öncelikli eritilmesi gereken stok olarak görür.</p>
+          <div class="stock-save-bar">
+            <button class="btn btn-primary" id="btn-stock-save-all">💾 Tümünü Kaydet</button>
+            <span class="stock-save-msg" id="stock-save-msg"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📊 Raporlar</h2>
+            <span class="panel-tag">Z Raporu & Ay Sonu</span>
+          </div>
+          <div class="report-tabs">
+            <button class="report-tab active" data-report="z" id="tab-report-z">📅 Günlük Z Raporu</button>
+            <button class="report-tab" data-report="monthly" id="tab-report-monthly">🗓 Ay Sonu Raporu</button>
+          </div>
+          <div class="report-controls">
+            <label class="form-field inline">
+              <span id="report-date-label">Tarih</span>
+              <input type="date" id="report-date" class="stock-input">
+            </label>
+            <label class="form-field inline">
+              <span id="report-month-label">Ay</span>
+              <input type="month" id="report-month" class="stock-input">
+            </label>
+            <button class="btn btn-primary btn-sm" id="btn-report-run">Raporu Getir</button>
+          </div>
+          <div id="report-output"></div>
+        </div>
+      </section>
+
+      <!-- AI İşletme Müdürü Page -->
+      <section class="page" id="page-bm">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🤖 AI İşletme Müdürü</h2>
+            <span class="panel-tag" id="bm-mode-tag">Kural tabanlı</span>
+          </div>
+          <p class="data-hint">Gerçek satış, stok, adisyon ve vardiya verisinden KPI'lar hesaplanır (SMM, brüt/net kâr, marj, ortalama sepet, kritik stok, tahmini stok günü). AI açıksa Gemini sonuçları emoji'li, aksiyon odaklı bir yönetim raporu olarak üretir; kapalıysa kural tabanlı hazır rapor gösterilir.</p>
+          <div class="bm-toolbar">
+            <label class="bm-field">
+              <span>Tarih</span>
+              <input type="date" id="bm-date">
+            </label>
+            <label class="bm-field bm-ai-toggle">
+              <span>AI</span>
+              <input type="checkbox" id="bm-ai" checked>
+            </label>
+            <button class="btn btn-primary" id="bm-fetch">Raporu Getir</button>
+          </div>
+          <div id="bm-output">
+            <p class="data-hint">Raporu getirmek için tarih seçip <strong>Raporu Getir</strong>'e tıklayın.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finans (Manuel Muhasebe) Page -->
+      <section class="page" id="page-finance">
+        <div class="bm-toolbar">
+          <label class="bm-field">
+            <span>Ay</span>
+            <input type="month" id="fin-month">
+          </label>
+          <label class="bm-field bm-ai-toggle">
+            <span>AI</span>
+            <input type="checkbox" id="fin-ai" checked>
+          </label>
+          <button class="btn btn-primary btn-sm" id="fin-fetch">Raporu Getir</button>
+          <span class="fin-mode-tag" id="fin-mode-tag">Kural tabanlı</span>
+        </div>
+        <div class="kpi-grid" id="fin-kpis"></div>
+        <div id="fin-missing"></div>
+        <div class="panel" id="fin-ai-panel" style="display:none">
+          <div class="panel-header">
+            <h2 id="fin-ai-title">📊 Finansal Rapor</h2>
+            <span class="panel-tag" id="fin-ai-tag"></span>
+          </div>
+          <div class="bm-report" id="fin-ai-report"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🗂 Finansal Veriler</h2>
+            <span class="panel-tag">Personel · Giderler · Gelirler · Borçlar</span>
+          </div>
+          <div class="fin-tabs">
+            <button class="fin-tab active" data-finsection="employees">👥 Personel</button>
+            <button class="fin-tab" data-finsection="fixed_expenses">🏢 Sabit Gider</button>
+            <button class="fin-tab" data-finsection="variable_expenses">⚡ Değişken Gider</button>
+            <button class="fin-tab" data-finsection="expenses">📄 Diğer Gider</button>
+            <button class="fin-tab" data-finsection="revenues">💵 Gelirler</button>
+            <button class="fin-tab" data-finsection="debts">🧾 Borçlar</button>
+          </div>
+          <div class="fin-section-header">
+            <div>
+              <div class="fin-section-title" id="fin-section-title"></div>
+              <div class="fin-section-total" id="fin-section-total"></div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="fin-add">＋ Ekle</button>
+          </div>
+          <div class="stock-table-wrap">
+            <table class="stock-table" id="fin-table">
+              <thead id="fin-thead"></thead>
+              <tbody id="fin-tbody"></tbody>
+            </table>
+          </div>
+          <p class="data-hint" id="fin-section-hint"></p>
+          <p class="stock-save-msg" id="fin-msg"></p>
+        </div>
+      </section>
+
+      <!-- Supplier Research Page -->
+      <section class="page" id="page-suppliers">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🔍 Çevredeki Satıcı Araştırması</h2>
+            <span class="panel-tag" id="suppliers-mode-tag"></span>
+          </div>
+          <p class="data-hint">Soldaki listeden bir malzeme seçin <em>veya</em> alana istediğiniz malzeme adını yazın (örn. zeytinyağı, kırmızı mercimek); Google Maps'te o malzeme adıyla yakın satıcılar aranır (adres, telefon, puan gerçek Maps verisidir). Yeni yazılan malzeme kaydedilirken otomatik envantere eklenir. <strong>Satıcı fiyatları Google Maps'ten gelmez</strong> — kategori bazlı referans fiyattan <em>tahmin</em> edilir ve kartta "tahmini" olarak işaretlenir. Gerçek fiyatlar için katalogdan elle düzeltebilirsiniz.</p>
+          <div class="supplier-toolbar">
+            <div class="supplier-search">
+              <span class="supplier-search-icon">🔍</span>
+              <input id="supplier-material-custom" placeholder="Ürün / malzeme ara... örn. zeytinyağı, tavuk göğsü, pirinç"
+                list="material-name-list" autocomplete="off">
+              <datalist id="material-name-list"></datalist>
+            </div>
+            <label class="form-field supplier-material-pick">
+              <span>veya listeden seç</span>
+              <select id="supplier-material-select"></select>
+            </label>
+            <button class="btn btn-primary" id="btn-supplier-research">🔍 Araştır & Kaydet</button>
+            <button class="btn btn-ghost" id="btn-supplier-research-all">Tüm Malzemeleri Araştır</button>
+          </div>
+          <div class="supplier-candidates" id="supplier-candidates"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📇 Satıcı Kataloğu</h2>
+            <span class="panel-tag" id="supplier-catalog-tag"></span>
+            <label class="supplier-fav-filter">
+              <input type="checkbox" id="supplier-fav-only">
+              <span>⭐ Sadece Favoriler</span>
+            </label>
+          </div>
+          <p class="data-hint">Agent'ların bulduğu ve manuel eklediğiniz satıcılar burada listelenir. Fiyatları Finans Agent karşılaştırmada kullanır. Yıldıza tıklayarak satıcıyı favorilere alabilir, <strong>🗺 Konum</strong> ile Google Maps'te adresine gidebilirsiniz. Yeni satıcı için <em>Satır Ekle</em> veya yukarıdan araştırma yapabilirsiniz.</p>
+          <div class="data-table-wrap">
+            <table class="data-table supplier-catalog-table" id="supplier-catalog-table">
+              <thead id="supplier-catalog-head"></thead>
+              <tbody id="supplier-catalog-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shift Plan Page -->
+      <section class="page" id="page-shifts">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span>Personel tercihlerine göre dengeli vardiya çizelgesi</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('mutfak')">👨‍🍳 Mutfak Raporu</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>👤 Personel Vardiya Tercihleri</h2>
+            <span class="panel-tag" id="shift-staff-tag"></span>
+          </div>
+          <p class="data-hint"><strong>Günlük</strong> satırında her gün bir butona tıklayarak <strong>nötr → ☀ Sabah → ☾ Akşam → ⛔ İzin</strong> arasında dolaşılır (plan bu isteklere göre üretilir); <strong>İstek</strong> kutusuna serbest not yazılır. Karttaki <strong>✏️</strong> ile isim/görev düzenlenir, <strong>🗑</strong> ile personel silinir.</p>
+          <div class="shift-pref-grid" id="shift-pref-grid"></div>
+          <div class="shift-pref-actions">
+            <button class="btn btn-ghost" id="btn-shifts-add-staff">＋ Personel Ekle</button>
+            <button class="btn btn-primary" id="btn-shifts-save-prefs">💾 Tercihleri Kaydet</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🗓 Vardiya Planı Oluştur</h2>
+            <span class="panel-tag" id="shifts-week-tag"></span>
+          </div>
+          <p class="data-hint">Tercihleri kaydettikten sonra planı oluşturun. Aşağıdaki matriste <strong>bir hücreye tıklayarak</strong> o personelin o günkü vardiyasını döngüsel olarak değiştirebilirsiniz: <em>Sabah → Akşam → İzin → Sabah</em>. Düzenlemeler kaydedilir.</p>
+          <div class="supplier-toolbar">
+            <label class="form-field">
+              <span>Hafta Başlangıcı</span>
+              <input type="date" id="shift-week-start">
+            </label>
+            <label class="form-field">
+              <span>Vardiya Başına Personel (min)</span>
+              <input type="number" id="shift-min-per-shift" value="2" min="1" step="1">
+            </label>
+            <button class="btn btn-primary" id="btn-shifts-generate">⚡ Planı Oluştur</button>
+          </div>
+          <div id="shift-warnings"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📅 Haftalık Vardiya Matrisi</h2>
+            <span class="panel-tag" id="shifts-matrix-tag"></span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table shift-matrix" id="shifts-matrix">
+              <thead id="shifts-matrix-head"></thead>
+              <tbody id="shifts-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>⚖ Personel Dengesi</h2>
+            <span class="panel-tag" id="shifts-summary-tag"></span>
+          </div>
+          <p class="data-hint">Her personelin haftalık sabah/akşam yükü ve tercihine uygunluk durumu.</p>
+          <div class="shift-summary-grid" id="shift-summary"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🗓 Günlük Vardiya Düzenle</h2>
+            <span class="panel-tag" id="shift-day-edit-tag"></span>
+          </div>
+          <p class="data-hint">Günü seçin; her personelin o günkü durumunu <strong>☀ Sabah</strong> / <strong>☾ Akşam</strong> / <strong>⛔ İzin</strong> butonlarıyla belirleyin. Değişiklikler anında plana işlenir; vardiya sayıları ve kapsama uyarıları yeniden hesaplanır.</p>
+          <div class="shift-day-tabs" id="shift-day-tabs"></div>
+          <div class="shift-day-edit-list" id="shift-day-edit-list"></div>
+        </div>
+      </section>
+
+      <!-- Findings Page -->
+      <section class="page" id="page-findings">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="findings-count-label">0 bulgu</span>
+            <span class="toolbar-sep">•</span>
+            <span id="findings-needed-label">6 bulguya ihtiyaç var</span>
+          </div>
+          <div class="toolbar-actions">
+            <a class="btn btn-ghost btn-sm" href="/api/v1/findings/export/json" download>JSON İndir</a>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-findings">Temizle</button>
+            <button class="btn btn-primary btn-sm" id="btn-trigger-digest" disabled>Özet Oluştur</button>
+          </div>
+        </div>
+        <div class="findings-grid" id="findings-grid"></div>
+      </section>
+
+      <!-- Mutfak Raporu Page -->
+      <section class="page" id="page-mutfak">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="mutfak-count-label">0 riskli gün</span>
+            <span class="toolbar-sep">•</span>
+            <span class="toolbar-hint">Akış: ürün siparişleri × servis süreleri → iş yükü → saatlik yoğunluk → verimlilik → gerekli personel. Ürün süreleri, saatlik siparişler ve verimlilik/ayarlar Veri Yönetimi'nden düzenlenir — servis süresi hedefi aşılıyorsa uyarır</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('shifts')">Vardiya Planı</button>
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('data')">Veri Girişi</button>
+            <button class="btn btn-primary btn-sm" id="btn-run-mutfak">👨‍🍳 Agent'ı Çalıştır</button>
+          </div>
+        </div>
+        <div id="kf-data-warning"></div>
+        <div class="findings-grid" id="kitchen-grid"></div>
+      </section>
+
+      <!-- Actions Page -->
+      <section class="page" id="page-actions">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="actions-count-label">0 aksiyon</span>
+          </div>
+          <div class="toolbar-actions">
+            <a class="btn btn-ghost btn-sm" href="/api/v1/actions/export/json" download>JSON İndir</a>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-actions">Temizle</button>
+          </div>
+        </div>
+        <div class="actions-list" id="actions-list"></div>
+      </section>
+
+      <!-- Digests Page -->
+      <section class="page" id="page-digests">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="digests-count-label">0 özet</span>
+          </div>
+          <div class="toolbar-actions">
+            <a class="btn btn-ghost btn-sm" href="/api/v1/digests/export/json" download>JSON İndir</a>
+            <button class="btn btn-ghost btn-sm" id="btn-clear-digests">Temizle</button>
+          </div>
+        </div>
+        <div class="digests-layout">
+          <div class="digests-list" id="digests-list"></div>
+          <div class="digest-detail" id="digest-detail">
+            <div class="empty-state">
+              <span class="empty-icon">☀</span>
+              <p>Bir sabah özetini seçin</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campaigns Page -->
+      <section class="page" id="page-campaigns">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="campaigns-hint">Veriye dayalı kampanya önerileri — kârı maksimize eder</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-primary btn-sm" id="btn-generate-campaigns">Kampanya Üret</button>
+          </div>
+        </div>
+        <div class="active-campaigns" id="active-campaigns"></div>
+        <div class="campaign-coverage" id="campaign-coverage"></div>
+        <div class="campaign-list" id="campaigns-list">
+          <div class="empty-state"><span class="empty-icon">💰</span><p>Henüz kampanya üretilmedi</p>
+            <span class="empty-hint">'Kampanya Üret' dediğinizde motor; satış, stok, marj, takvim ve hava verisini analiz edip öncelik sıralı öneriler üretecek.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reklam Ekranı Page -->
+      <section class="page" id="page-ads">
+        <div class="page-toolbar">
+          <div class="toolbar-info">
+            <span id="ads-hint">Kampanya motorunun önerileri salon/TV ekranında yayınlanır — '✨ AI ile Metni Parlat', her reklamı müşteri beklentilerine göre (puanlar, şikâyetler, en çok satanlar, hava) ikna edici bir üslupla yeniden yazar</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-ghost btn-sm" id="btn-ai-ads">✨ AI ile Metni Parlat</button>
+            <button class="btn btn-primary btn-sm" id="btn-refresh-ads">Reklamları Yenile</button>
+          </div>
+        </div>
+        <div class="ads-tv-preview">
+          <div class="tv-frame">
+            <div class="tv-bezel">
+              <div class="tv-screen" id="tv-screen"></div>
+            </div>
+            <div class="tv-dots" id="tv-dots"></div>
+          </div>
+          <div class="ads-summary" id="ads-summary"></div>
+        </div>
+        <div class="ads-list" id="ads-list">
+          <div class="empty-state"><span class="empty-icon">📺</span><p>Henüz reklam yok</p>
+            <span class="empty-hint">'Reklamları Yenile' butonu güncel kampanyalardan reklam listesini kurar ve gerçek veriyle güvenliyse ekrana yayınlar.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Management Page -->
+      <section class="page" id="page-data">
+        <div class="data-mockbar" id="data-mockbar">
+          <span class="mockbar-note">Önizleme modu: kampanya, reklam ekranı ve otomasyon zengin mock veriyle test edilir.</span>
+          <button class="btn btn-sm btn-primary" id="btn-mock-enable">Demo Verileri Yükle</button>
+          <button class="btn btn-sm btn-ghost" id="btn-mock-restore">Gerçek Veriye Dön</button>
+        </div>
+        <div class="data-toolbar">
+          <div class="data-tabs" id="data-tabs">
+            <button class="data-tab active" data-section="inventory">Envanter</button>
+            <button class="data-tab" data-section="pos_sales">Tüketim</button>
+            <button class="data-tab" data-section="purchase_history">Satın Alma</button>
+            <button class="data-tab" data-section="kitchen_stations">Mutfak</button>
+            <button class="data-tab" data-section="customer_feedback">Müşteri</button>
+            <button class="data-tab" data-section="products">Ürünler</button>
+            <button class="data-tab" data-section="sales">Satışlar</button>
+            <button class="data-tab" data-section="supplier_catalog">Satıcılar</button>
+            <button class="data-tab" data-section="service_times">Ürün Servis Süreleri</button>
+            <button class="data-tab" data-section="hourly_orders">Saatlik Siparişler</button>
+            <button class="data-tab" data-section="staffing_settings">Personel Ayarı</button>
+            <button class="data-tab" data-section="station_schedule">İstasyon Vardiyası</button>
+          </div>
+          <div class="toolbar-actions">
+            <select class="import-mode-select" id="import-mode" title="İçe aktarma modu">
+              <option value="replace">Değiştir</option>
+              <option value="append">Ekle</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="btn-data-add">+ Satır Ekle</button>
+            <button class="btn btn-ghost btn-sm" id="btn-data-reset">Demo Veri</button>
+            <label class="btn btn-ghost btn-sm file-btn">
+              Excel Yükle
+              <input type="file" id="file-import-excel" accept=".xlsx,.xls" hidden>
+            </label>
+            <label class="btn btn-ghost btn-sm file-btn">
+              JSON Yükle
+              <input type="file" id="file-import-json" accept=".json" hidden>
+            </label>
+            <label class="btn btn-ghost btn-sm file-btn">
+              CSV Yükle
+              <input type="file" id="file-import-csv" accept=".csv" hidden>
+            </label>
+            <a class="btn btn-ghost btn-sm" href="/api/v1/data/export/excel" download>Excel İndir</a>
+            <a class="btn btn-ghost btn-sm" href="/api/v1/data/export/json" download>JSON İndir</a>
+          </div>
+        </div>
+        <div class="panel data-panel">
+          <p class="data-hint" id="data-hint">Agent'lar bu verileri okuyarak bulgu üretir. Değişikliklerden sonra agent'ları yeniden çalıştırın.</p>
+          <div class="data-table-wrap">
+            <table class="data-table" id="data-table">
+              <thead id="data-table-head"></thead>
+              <tbody id="data-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Onboarding Modal -->
+  <div class="modal-overlay" id="onboarding-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Dijital Operasyon Müdürü'ne Hoş Geldiniz</h2>
+        <p>Restoran operasyonlarınızı 4 otonom agent ile yönetin</p>
+      </div>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <span class="modal-step-num">1</span>
+          <div>
+            <strong>Verilerinizi girin</strong>
+            <p>Sol menüden <em>Veri Yönetimi</em> sayfasına gidin. Envanter, satış, tedarikçi fiyatları ve müşteri geri bildirimlerini manuel ekleyin veya Excel yükleyin.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <span class="modal-step-num">2</span>
+          <div>
+            <strong>Agent'ları çalıştırın</strong>
+            <p>Üst bardaki <em>Tüm Agentları Çalıştır</em> butonuna tıklayın. 4 agent verilerinizi tarayıp bulgu üretir.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <span class="modal-step-num">3</span>
+          <div>
+            <strong>Sabah özetini inceleyin</strong>
+            <p>4 bulgu toplandığında AI otomatik sabah özeti oluşturur. Telegram'a gönderilir; panelden de onaylayabilirsiniz.</p>
+          </div>
+        </div>
+        <div class="modal-step">
+          <span class="modal-step-num">4</span>
+          <div>
+            <strong>Aksiyonları onaylayın</strong>
+            <p><em>Aksiyonlar</em> sayfasından sipariş ve vardiya önerilerini onaylayın veya reddedin.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-skip-onboarding">Daha sonra</button>
+        <button class="btn btn-primary" id="btn-start-onboarding">Veri Yönetimine Git</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shift Staff Edit Modal -->
+  <div class="modal-overlay" id="shift-staff-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="shift-staff-modal-title">Personel Ekle</h2>
+      </div>
+      <form id="shift-staff-form" class="data-edit-form">
+        <label class="form-field">
+          <span>Ad Soyad *</span>
+          <input name="name" required>
+        </label>
+        <label class="form-field">
+          <span>Görev</span>
+          <select name="role">
+            <option value="">Seçin</option>
+            <option>Aşçıbaşı</option>
+            <option>Izgara Ustası</option>
+            <option>Aşçı</option>
+            <option>Yardımcı Aşçı</option>
+            <option>Bulaşık / Hazırlık</option>
+            <option>Diğer</option>
+          </select>
+        </label>
+      </form>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-shift-staff-cancel">İptal</button>
+        <button type="submit" form="shift-staff-form" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Row Edit Modal -->
+  <div class="modal-overlay" id="data-edit-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="data-edit-title">Kayıt Düzenle</h2>
+      </div>
+      <form id="data-edit-form" class="data-edit-form"></form>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-edit">İptal</button>
+        <button type="submit" form="data-edit-form" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finance Row Edit Modal -->
+  <div class="modal-overlay" id="recipe-edit-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2 id="recipe-edit-title">🧪 Malzemeler</h2>
+      </div>
+      <div class="recipe-product-fields">
+        <label class="form-field">
+          <span>Ürün Adı *</span>
+          <input id="recipe-name" type="text" placeholder="ör. Tavuk Izgara">
+        </label>
+        <label class="form-field">
+          <span>Kategori</span>
+          <input id="recipe-category" type="text" placeholder="ör. Izgara">
+        </label>
+        <label class="form-field">
+          <span>Satış Fiyatı (₺) *</span>
+          <input id="recipe-price" type="number" min="0" step="0.01">
+        </label>
+      </div>
+      <div class="recipe-service-fields">
+        <div class="recipe-service-title">⏱️ Ürün Servis Süresi <small>— Mutfak personel ihtiyacı bu süreyle hesaplanır</small></div>
+        <label class="form-field">
+          <span>Hazırlama (dk)</span>
+          <input id="st-prep-time" type="number" min="0" step="0.5">
+        </label>
+        <label class="form-field">
+          <span>Servis / Paketleme (dk)</span>
+          <input id="st-service-time" type="number" min="0" step="0.5">
+        </label>
+        <label class="form-field">
+          <span>Toplam Süre (dk)</span>
+          <input id="st-total-time" type="number" min="0" step="0.5" disabled>
+        </label>
+        <label class="form-field">
+          <span>Gerekli Personel (kişi)</span>
+          <input id="st-required-staff" type="number" min="1" step="1">
+        </label>
+        <label class="form-field">
+          <span>Bölüm / İstasyon</span>
+          <select id="st-station"></select>
+        </label>
+        <label class="form-field">
+          <span>Yoğunluk Katsayısı (0-1)</span>
+          <input id="st-peak-factor" type="number" min="0.1" max="1" step="0.05">
+        </label>
+      </div>
+      <p class="data-hint">Bu ürünün satışında stoktan düşülecek malzemeleri seçin. 0 bırakılanlar kullanılmaz. Ürün servis süresi Mutfak Raporu'ndaki personel ihtiyacı hesabında kullanılır.</p>
+      <div class="recipe-edit-list" id="recipe-edit-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btn-recipe-delete" hidden>🗑 Ürünü Sil</button>
+        <span class="modal-actions-spacer"></span>
+        <button type="button" class="btn btn-ghost" id="btn-recipe-cancel">İptal</button>
+        <button type="button" class="btn btn-primary" id="btn-recipe-save">Malzemeleri Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="finance-edit-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="finance-edit-title">Kayıt Ekle</h2>
+      </div>
+      <form id="finance-edit-form" class="data-edit-form"></form>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-finance-cancel">İptal</button>
+        <button type="submit" form="finance-edit-form" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Day Modal -->
+  <div class="modal-overlay" id="calendar-day-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2 id="calendar-day-title">📅 Gün Detayı</h2>
+      </div>
+      <div id="calendar-day-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Menu QR Fullscreen (Müşteri için) -->
+  <div class="modal-overlay" id="qr-fullscreen">
+    <div class="qr-fullscreen-card">
+      <button class="btn btn-ghost" id="btn-qr-close">✕ Kapat</button>
+      <div class="qr-fullscreen-title">📱 Menümüzü Okutun</div>
+      <img id="qr-image-full" alt="Menü QR" class="qr-img-full">
+      <p class="qr-fullscreen-hint">Telefonunuzla kodu okutup menümüze ulaşabilirsiniz.</p>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <span id="loading-text">Agentlar çalışıyor...</span>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=53"></script>
+</body>
+</html>

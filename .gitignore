@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sanal ortam (repo'ya dahil edilmez — her makinede yeniden kurulur)
+venv/
+.venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+
+# Çalışma zamanında üretilen veriler & veritabanı
+*.db
+*.sqlite
+data/campaigns.json
+data/active_campaigns.json
+data/tr_holidays_cache.json
+*.xlsx
+
+# Node / dışarıdan bağımlılıklar
+node_modules/
+
+# opencode
+.opencode/data/screen.json
